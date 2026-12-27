@@ -79,4 +79,12 @@ it a reason to be linked. It also feeds the other ideas: `add-provider` and
 
 ## Status (update after each working session)
 
-- v0.1: not started
+- v0.1: **done** (2026-12-27).
+  - Shipped: `detect()`, `isAgent()`, `formatForAgent()`; CLI (`agent-detector [--json] [--quiet]`, exit 0/1/2).
+  - Agents (8 + generic): `claude-code`, `codex`, `opencode`, `cursor`, `gemini-cli`, `aider`, `cline`, `jcode`, plus `AI_AGENT`/`AGENT` aliases and custom ids. Signals: env, Linux `/proc` ancestry (5 levels), argv path hints. Signal table with "how we know" is in README.
+  - Docs: `README.md`, `docs/AGENT_FRIENDLY_CLI.md`.
+  - Tests: 26 `node --test` cases (env fixtures per signal, clean env, unreadable/malformed `/proc`, weird env values, ancestry fixtures, argv, CLI). Gate `npm run typecheck && npm test && npm run build` passes.
+  - Size: runtime JS (`dist/index.js` + `dist/cli.js`) 4.8 KB, `npm pack` tarball 5.2 KB, type declarations 610 B. Full npm *unpacked* size is 11.3 KB because npm counts README (3.6 KB), LICENSE and package.json; the 6 KB budget is met by the runtime JS and tarball, not by the full unpacked file set.
+  - Verified live in a real jcode v1.11.7 session (`jcode`, 0.95, env + `/proc` ancestry). Packed tarball installed in a scratch dir and both API and `bin` work.
+  - Not verified: live sessions of the other 7 agents (signals come from sources cited in README); non-Linux ancestry (no `/proc`, returns no ancestry evidence); Node 18 runtime (ran on Node 26).
+  - Next: user-owned publish/repo/listings; add more agents with cited sources; optional `ps`-based ancestry for macOS.

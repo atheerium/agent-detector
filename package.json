@@ -1,0 +1,49 @@
+{
+  "name": "agent-detector",
+  "version": "0.1.0",
+  "description": "Zero-dependency library and CLI that tells you which AI coding agent is running this process.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "agent-detector": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "agent",
+    "ai",
+    "cli",
+    "detect",
+    "claude-code",
+    "codex",
+    "opencode"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json && terser dist/index.js -c -m --module -o dist/index.js && terser dist/cli.js -c -m --module -o dist/cli.js && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "gate": "npm run typecheck && npm test && npm run build",
+    "prepublishOnly": "npm run gate"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "terser": "^5.51.4",
+    "typescript": "^5.7.0"
+  }
+}
