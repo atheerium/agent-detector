@@ -1,6 +1,6 @@
 {
   "name": "agent-detector",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-dependency library and CLI that tells you which AI coding agent is running this process.",
   "type": "module",
   "license": "MIT",
@@ -50,7 +50,7 @@
     "type": "git",
     "url": "git+https://github.com/atheerium/agent-detector.git"
   },
-  "homepage": "https://github.com/atheerium/agent-detector#readme",
+  "homepage": "https://atheerium.com",
   "bugs": {
     "url": "https://github.com/atheerium/agent-detector/issues"
   }

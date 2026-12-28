@@ -1,5 +1,7 @@
 # agent-detector
 
+Part of the [Atheerium](https://atheerium.com) toolkit.
+
 Which AI coding agent is running this process? A tiny library and CLI so your tool can behave well under an agent: plain output, `--json`, no prompts, no ANSI.
 
 Zero runtime dependencies, ESM with type declarations, Node >= 18.
